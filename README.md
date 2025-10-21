@@ -2,6 +2,8 @@
 
 Sample program for the **3.5" Cheap Yellow Display (CYD)** board using the **LovyanGFX** graphics library.
 
+**Available for both Arduino IDE and PlatformIO!** Choose the development environment that works best for you.
+
 ## Hardware
 
 - **Board**: ESP32-2432S035 or similar CYD 3.5" variant
@@ -29,6 +31,61 @@ The following pin configuration is used for the CYD 3.5" board:
 
 ## Setup Instructions
 
+You can use either **Arduino IDE** or **PlatformIO** with this project. Choose the method that works best for you.
+
+---
+
+## Option 1: Arduino IDE (Recommended for Beginners)
+
+### 1. Install Arduino IDE
+
+Download and install the Arduino IDE from [arduino.cc](https://www.arduino.cc/en/software)
+
+### 2. Install ESP32 Board Support
+
+1. Open Arduino IDE
+2. Go to **File** > **Preferences**
+3. Add this URL to "Additional Boards Manager URLs":
+   ```
+   https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+   ```
+4. Go to **Tools** > **Board** > **Boards Manager**
+5. Search for "ESP32" and install **"esp32 by Espressif Systems"**
+
+### 3. Install LovyanGFX Library
+
+1. Go to **Sketch** > **Include Library** > **Manage Libraries**
+2. Search for "LovyanGFX"
+3. Install **"LovyanGFX" by lovyan03** (version 1.1.16 or newer)
+
+### 4. Open the Sketch
+
+1. Navigate to the `CYD_35_LovyanGFX` folder
+2. Open `CYD_35_LovyanGFX.ino` in Arduino IDE
+
+### 5. Configure Board Settings
+
+1. Go to **Tools** > **Board** and select **"ESP32 Dev Module"**
+2. Set the following options:
+   - **Upload Speed**: 921600
+   - **CPU Frequency**: 240MHz
+   - **Flash Frequency**: 80MHz
+   - **Flash Mode**: QIO
+   - **Flash Size**: 4MB (32Mb)
+   - **Partition Scheme**: Default 4MB with spiffs
+   - **PSRAM**: Enabled
+
+### 6. Upload
+
+1. Connect your CYD board via USB
+2. Select the correct **Port** under **Tools** > **Port**
+3. Click the **Upload** button (arrow icon)
+4. Open **Serial Monitor** (Tools > Serial Monitor) and set baud rate to **115200**
+
+---
+
+## Option 2: PlatformIO
+
 ### 1. Install PlatformIO
 
 If you haven't already, install PlatformIO:
@@ -52,7 +109,7 @@ Or use the PlatformIO buttons in VS Code.
 
 ### 3. Expected Behavior
 
-When the program runs, you should see:
+When the program runs (with either Arduino IDE or PlatformIO), you should see:
 1. Welcome message on the display
 2. Four colored rectangles (Red, Green, Blue, Yellow)
 3. Circular pattern in the center
@@ -60,11 +117,26 @@ When the program runs, you should see:
 5. Touch colored areas to draw colored circles
 6. Serial output showing touch coordinates
 
+---
+
 ## Files Overview
 
-### `src/LGFX_CYD_35.hpp`
+### For Arduino IDE Users
 
-This is the **LovyanGFX configuration file** for the CYD 3.5" board. It contains:
+- **`CYD_35_LovyanGFX/CYD_35_LovyanGFX.ino`** - Main Arduino sketch
+- **`CYD_35_LovyanGFX/LGFX_CYD_35.hpp`** - Display configuration (appears as a tab in Arduino IDE)
+
+### For PlatformIO Users
+
+- **`src/main.cpp`** - Main program file
+- **`src/LGFX_CYD_35.hpp`** - Display configuration
+- **`platformio.ini`** - PlatformIO configuration
+
+## File Details
+
+### `LGFX_CYD_35.hpp`
+
+This is the **LovyanGFX configuration file** for the CYD 3.5" board (same in both Arduino and PlatformIO versions). It contains:
 
 - **Panel setup** (ILI9488 configuration)
 - **Bus configuration** (SPI settings)
@@ -87,26 +159,23 @@ cfg.pin_cs = 33;    // Touch CS
 cfg.pin_int = 36;   // Touch interrupt
 ```
 
-### `src/main.cpp`
+### Main Program (`CYD_35_LovyanGFX.ino` or `src/main.cpp`)
 
-The main program demonstrating:
+The main program demonstrates:
 - Display initialization
 - Drawing shapes and text
 - Touch input handling
 - Color manipulation
 
-### `platformio.ini`
-
-PlatformIO configuration with:
-- ESP32 platform
-- LovyanGFX library dependency
-- Build flags and settings
+Both versions (Arduino IDE and PlatformIO) contain the same functionality.
 
 ## Customization
 
+**Note:** For Arduino IDE, edit `CYD_35_LovyanGFX.ino`. For PlatformIO, edit `src/main.cpp`.
+
 ### Change Display Rotation
 
-In `main.cpp`, modify the rotation value:
+Modify the rotation value in your main file:
 
 ```cpp
 lcd.setRotation(1); // 0=portrait, 1=landscape, 2=inverted portrait, 3=inverted landscape
