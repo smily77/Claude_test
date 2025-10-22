@@ -50,7 +50,7 @@ public:
       cfg.panel_height = 480;    // Actual panel height
       cfg.offset_x = 0;          // Panel X offset
       cfg.offset_y = 0;          // Panel Y offset
-      cfg.offset_rotation = 0;   // Rotation offset 0-7 (4-7 are upside down)
+      cfg.offset_rotation = 1;   // Rotation offset 0-7 (4-7 are upside down) - Fixed mirroring issue
       cfg.dummy_read_pixel = 8;  // Dummy read bits before pixel read
       cfg.dummy_read_bits = 1;   // Dummy read bits before non-pixel read
       cfg.readable = true;       // Set to true if data can be read
@@ -81,7 +81,7 @@ public:
       cfg.x_max = 4095;     // Maximum X value obtained from touchscreen (raw value)
       cfg.y_min = 0;        // Minimum Y value obtained from touchscreen (raw value)
       cfg.y_max = 4095;     // Maximum Y value obtained from touchscreen (raw value)
-      cfg.pin_int = 36;     // Pin number to which INT is connected (-1 = not connected)
+      cfg.pin_int = -1;     // Pin number to which INT is connected (-1 = not connected, polling mode to prevent crashes)
       cfg.bus_shared = true; // Set to true if using the same bus as the screen
       cfg.offset_rotation = 0; // Adjustment when display and touch orientation do not match Set with a value from 0-7
 
